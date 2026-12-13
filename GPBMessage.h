@@ -1,19 +1,26 @@
+#import "GPBDescriptor.h"
 #import "GPBExtensionDescriptor.h"
 #import "GPBUnknownFieldSet.h"
+
+@class GPBExtensionRegistry;
 
 @interface GPBMessage : NSObject
 @property (nonatomic, copy, readwrite) GPBUnknownFieldSet *unknownFields;
 + (instancetype)parseFromData:(NSData *)data;
 + (instancetype)parseFromData:(NSData *)data error:(NSError **)error;
++ (instancetype)parseFromData:(NSData *)data extensionRegistry:(GPBExtensionRegistry *)registry error:(NSError **)error;
 + (instancetype)deserializeFromString:(NSString *)str;
 + (GPBExtensionDescriptor *)descriptor;
 - (instancetype)messageForFieldNumber:(NSUInteger)fieldNumber;
 - (instancetype)messageForFieldNumber:(NSUInteger)fieldNumber messageClass:(Class)messageClass;
 - (NSData *)data;
+- (GPBDescriptor *)descriptor;
 - (id)firstSubmessage;
+- (NSArray *)extensionsCurrentlySet;
 - (id)getExtension:(GPBExtensionDescriptor *)extension;
 - (BOOL)hasExtension:(GPBExtensionDescriptor *)extension;
 - (void)clear;
+- (void)clearExtension:(GPBExtensionDescriptor *)extension;
 - (void)setExtension:(GPBExtensionDescriptor *)extension value:(id)value;
 - (void)mergeFrom:(GPBMessage *)other;
 @end

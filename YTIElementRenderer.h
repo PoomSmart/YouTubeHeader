@@ -1,3 +1,4 @@
+#import "GPBMessage.h"
 #import "YTIElementRendererCompatibilityOptions.h"
 
 @interface YTIElementRenderer : GPBMessage

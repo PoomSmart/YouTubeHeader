@@ -1,4 +1,5 @@
 #import "YTIBrowseEndpoint.h"
+#import "YTILikeEndpoint.h"
 #import "YTICommandExecutorCommand.h"
 #import "YTINavigationEndpointInteractionLoggingExtension.h"
 #import "YTIReelWatchEndpoint.h"
@@ -10,6 +11,8 @@
 @property (nonatomic, copy, readwrite) NSData *clickTrackingParams;
 @property (nonatomic, readwrite, strong) YTIReelWatchEndpoint *reelWatchEndpoint;
 @property (nonatomic, readwrite, strong) YTIWatchEndpoint *watchEndpoint;
+@property (nonatomic, strong, readwrite) YTILikeEndpoint *likeEndpoint;
+@property (nonatomic, assign, readonly) BOOL hasLikeEndpoint;
 @property (nonatomic, readwrite, strong) YTIBrowseEndpoint *browseEndpoint;
 @property (nonatomic, readwrite, strong) YTIUrlEndpoint *URLEndpoint;
 @property (nonatomic, readwrite, strong) YTINavigationEndpointInteractionLoggingExtension *interactionLoggingExtension;
