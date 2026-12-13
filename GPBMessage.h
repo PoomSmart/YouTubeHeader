@@ -14,6 +14,7 @@
 - (instancetype)messageForFieldNumber:(NSUInteger)fieldNumber;
 - (instancetype)messageForFieldNumber:(NSUInteger)fieldNumber messageClass:(Class)messageClass;
 - (NSData *)data;
+- (size_t)serializedSize;
 - (GPBDescriptor *)descriptor;
 - (id)firstSubmessage;
 - (NSArray *)extensionsCurrentlySet;
