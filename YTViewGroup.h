@@ -1,0 +1,53 @@
+#import <UIKit/UIKit.h>
+
+@interface YTViewGroup : NSObject
+@property (nonatomic, readonly) NSArray *groupViews;
++ (instancetype)groupWithViews:(UIView *)firstView, ... NS_REQUIRES_NIL_TERMINATION;
++ (instancetype)groupWithVisibleViews:(UIView *)firstView, ... NS_REQUIRES_NIL_TERMINATION;
++ (instancetype)groupWithVisibleViewArray:(NSArray *)views;
+- (instancetype)initWithViewArray:(NSArray *)views;
+- (CGRect)boundingBox;
+- (CGRect)positioningRectOfView:(UIView *)view;
+- (void)alignTopLeadingToTopLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopLeadingToTopTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopLeadingToBottomLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopTrailingToTopTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopTrailingToTopLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopTrailingToBottomTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomLeadingToBottomLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomLeadingToTopLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomTrailingToBottomTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignCenterLeadingToCenterTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterLeadingToCenterLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterTrailingToCenterTrailingOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterTrailingToCenterLeadingOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignTopLeftToTopLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopLeftToTopRightOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopLeftToBottomLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopRightToTopRightOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopRightToTopLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignTopRightToBottomRightOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomLeftToBottomLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomLeftToTopLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomRightToBottomRightOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignBottomRightToTopRightOfView:(UIView *)view paddingX:(CGFloat)paddingX paddingY:(CGFloat)paddingY;
+- (void)alignCenterLeftToCenterRightOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterLeftToCenterLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterRightToCenterRightOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterRightToCenterLeftOfView:(UIView *)view paddingX:(CGFloat)paddingX;
+- (void)alignCenterTopToCenterTopOfView:(UIView *)view paddingY:(CGFloat)paddingY;
+- (void)alignCenterTopToCenterBottomOfView:(UIView *)view paddingY:(CGFloat)paddingY;
+- (void)alignCenterBottomToCenterTopOfView:(UIView *)view paddingY:(CGFloat)paddingY;
+- (void)alignCenterBottomToCenterBottomOfView:(UIView *)view paddingY:(CGFloat)paddingY;
+- (void)alignCenterToCenterOfView:(UIView *)view;
+- (void)alignCenterToCenterOfRect:(CGRect)rect;
+- (void)centerVerticallyInRect:(CGRect)rect paddingX:(CGFloat)paddingX;
+- (void)centerVerticallyInRect:(CGRect)rect paddingX:(CGFloat)paddingX interItemSpacing:(CGFloat)spacing;
+- (void)distributeViewsHorizontallyWithWidth:(CGFloat)width;
+- (void)distributeViewsHorizontallyWithPaddingX:(CGFloat)paddingX;
+- (void)distributeViewsHorizontallyTopAlignedWithPaddingX:(CGFloat)paddingX;
+- (void)distributeViewsVerticallyWithPaddingY:(CGFloat)paddingY;
+- (void)distributeViewsVerticallyLeftAlignedWithPaddingY:(CGFloat)paddingY;
+- (void)distributeViewsVerticallyRightAlignedWithPaddingY:(CGFloat)paddingY;
+- (void)distributeViewsVerticallyLeadingAlignedWithPaddingY:(CGFloat)paddingY;
+@end
